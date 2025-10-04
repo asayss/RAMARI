@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRAMARI-TOP </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            background: rgba(255, 255, 255, 0.95);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #01579b 100%);
+            color: white;
+            padding: 20px 30px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .header-icon {
+            width: 250px;
+            height: 65px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 1s ease-out;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            object-fit: contain;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-container {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 20px 40px;
+            border-bottom: 3px solid #1976d2;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #1976d2;
+            border-radius: 30px;
+            font-size: 1.1em;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.2);
+        }
+
+        .search-input:focus {
+            border-color: #0d47a1;
+            box-shadow: 0 6px 20px rgba(13, 71, 161, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.3em;
+            color: #1976d2;
+            pointer-events: none;
+        }
+
+        .main-menu {
+            padding: 60px 40px;
+            background: linear-gradient(45deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .menu-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 3px solid transparent;
+            padding: 20px 25px;
+            border-radius: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #1a237e;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .menu-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(25, 118, 210, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-btn:hover::before {
+            left: 100%;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: #1976d2;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        }
+
+        .menu-btn:active {
+            transform: translateY(-5px) scale(1.01);
+        }
+
+        .cinema-icon {
+            font-size: 2.5em;
+            flex-shrink: 0;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .btn-content {
+            flex: 1;
+            text-align: right;
+        }
+
+        .btn-title {
+            font-size: 1em;
+            margin-bottom: 8px;
+            color: #0d47a1;
+        }
+
+        .btn-subtitle {
+            font-size: 1.0em;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .no-results-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header-icon {
+                width: 200px;
+                height: 52px;
+            }
+
+            .search-container {
+                padding: 15px 20px;
+            }
+
+            .search-input {
+                font-size: 1em;
+                padding: 12px 40px 12px 15px;
+            }
+            
+            .main-menu {
+                padding: 40px 20px;
+            }
+            
+            .menu-buttons {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .menu-btn {
+                padding: 25px 20px;
+                font-size: 1.2em;
+            }
+
+            .cinema-icon {
+                font-size: 2.5em;
+            }
+
+            .btn-subtitle {
+                font-size: 0.55em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-icon {
+                width: 170px;
+                height: 45px;
+            }
+            
+            .menu-btn {
+                padding: 20px 15px;
+                font-size: 1.1em;
+                gap: 15px;
+            }
+
+            .cinema-icon {
+                font-size: 2.2em;
+            }
+        }
+
+        /* تأثيرات الظهور التدريجي */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="data/icon.png" alt="DRAMARI" class="header-icon">
+        </div>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" 
+                       class="search-input" 
+                       id="searchInput" 
+                       placeholder="ابحث عن  افلام ، مسلسلات ..."
+                       onkeyup="filterLessons()">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <div class="main-menu">
+            <div class="menu-buttons" id="menuButtons">
+                <a href="data/American movies.html" class="menu-btn" data-title="أفلام أمريكية">
+                    <span class="cinema-icon">🎬</span>
+                    <div class="btn-content">
+                        <div class="btn-title">أفلام أمريكية</div>
+                        <div class="btn-subtitle">American movies</div>
+                    </div>
+                </a>
+                
+                <a href="data/Indian movies.html" class="menu-btn" data-title="أفلام هندية">
+                    <span class="cinema-icon">🎬</span>
+                    <div class="btn-content">
+                        <div class="btn-title">أفلام هندية</div>
+                        <div class="btn-subtitle">Indian movies</div>
+                    </div>
+                </a>
+                
+                <a href="data/Arabic series.html" target="_blank" class="menu-btn" data-title="مسلسلات عربية ">
+                    <span class="cinema-icon">🎬</span>
+                    <div class="btn-content">
+                        <div class="btn-title">مسلسلات عربية</div>
+                        <div class="btn-subtitle">Arabic series</div>
+                    </div>
+                </a>
+                
+                <a href="data/lesson4.html" class="menu-btn" data-title="مسلسلات تركية">
+                    <span class="cinema-icon">🎬</span>
+                    <div class="btn-content">
+                        <div class="btn-title">مسلسلات تركية</div>
+                        <div class="btn-subtitle">Turkish series</div>
+                    </div>
+                </a>
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <h3>لم يتم العثور على نتائج</h3>
+                <p>جرب البحث بكلمات مختلفة</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function filterLessons() {
+            const searchValue = document.getElementById('searchInput').value.toLowerCase().trim();
+            const buttons = document.querySelectorAll('.menu-btn');
+            const noResults = document.getElementById('noResults');
+            let visibleCount = 0;
+
+            buttons.forEach(button => {
+                const title = button.getAttribute('data-title').toLowerCase();
+                const subtitle = button.querySelector('.btn-subtitle').textContent.toLowerCase();
+                
+                if (title.includes(searchValue) || subtitle.includes(searchValue)) {
+                    button.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    button.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+        }
+
+        // تأثيرات الظهور التدريجي للأزرار
+        document.addEventListener('DOMContentLoaded', function() {
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach((button, index) => {
+                button.style.opacity = '0';
+                button.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    button.style.transition = 'all 0.6s ease-out';
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateY(0)';
+                }, index * 150);
+
+                // تأثير الموجة عند النقر
+                button.addEventListener('click', function(e) {
+                    const ripple = document.createElement('div');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        border-radius: 50%;
+                        background: rgba(25, 118, 210, 0.3);
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        pointer-events: none;
+                    `;
+                    
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+
+        // إضافة animation للموجة
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(2);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+    </script>
+</body>
+</html>
